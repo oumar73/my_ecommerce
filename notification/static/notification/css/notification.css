@@ -1,0 +1,49 @@
+.notification-toast-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1250;
+    display: flex;
+    width: min(360px, calc(100vw - 32px));
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.notification-toast {
+    padding: 14px 16px;
+    border: 1px solid #d8e4f4;
+    border-left: 4px solid #1769ff;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b55;
+    line-height: 1.4;
+    box-shadow: 0 12px 32px rgb(23 43 85 / 18%);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease;
+}
+
+.notification-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification-toast-success {
+    border-left-color: #176b50;
+}
+
+.notification-toast-error {
+    border-left-color: #b42318;
+}
+
+@media (max-width: 560px) {
+    .notification-toast-container {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        width: auto;
+    }
+}

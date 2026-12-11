@@ -1,0 +1,83 @@
+{% extends 'management/management.html'%}
+{% load static %}
+
+
+{% block header_management %}
+    <h1>Produits</h1>
+    <p>Consultez et gérez les produits de votre boutique.</p>
+    <a href="{% url 'management:add_product' %}">Ajouter un produit</a>
+{% endblock %}
+
+{% block content_management %}
+
+
+    <link rel="stylesheet" href="{% static 'management/css/management_products.css' %}">
+
+    <p class="product-delete-notice" data-product-delete-notice role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+    <section>
+        {% include 'search/partial/form_search.html' %}
+    </section>
+    <section class="management_produit_en_tete_table_products">
+        
+        <!-- Tableau des produits -->
+        <table style="border: 1px solid red;">
+            <!-- l'entête du tableau des produits -->
+            <thead>
+                <tr>
+                    <th>Product name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Archivé</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <!-- le corps du tableau des produits -->
+            <tbody data-search-results>
+
+                {% for product in products %}
+                    <!-- lignes produits -->
+                        
+                    {% include 'management/partial/card_product.html' %}
+
+                {% empty %}
+                    <tr>
+                        <td colspan="7">Aucun produit dans la base de données.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <!-- les pied du tableau des produits -->
+            <tfoot>
+                <tr>
+                    <td colspan="7">
+                        <!-- Regroupe les liens de navigation des pages de produits. -->
+                        <nav class="management_products_pagination" aria-label="Pagination des produits">
+                            {% if products.has_previous %}
+                                <a href="?page={{ products.previous_page_number }}">Précedent</a>
+                            {% endif %}
+                            {% if products.has_next %}
+                                <a href="?page={{ products.next_page_number }}">Suivant</a>
+                            {% endif %}
+                        </nav>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+
+        
+        
+    </section>
+    
+    
+    
+
+{% endblock %}
+
+{% block link_js_management %}
+    <script src="{% static 'management/js/management_product_delete.js' %}" defer></script>
+    <script src="{% static 'management/js/management_products.js' %}"></script>
+    <!-- Charge le JavaScript qui actualise les resultats sans recharger la page. -->
+    <script src="{% static 'search/js/search.js' %}"></script>
+{% endblock %}

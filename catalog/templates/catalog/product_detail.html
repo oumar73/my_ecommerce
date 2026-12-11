@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Charge les styles dédiés à la page de détail du produit. -->
+<link rel="stylesheet" href="{% static 'catalog/css/product_detail.css' %}">
+
+<!-- Présente le produit sélectionné dans une mise en page détaillée. -->
+<section class="product-detail" aria-labelledby="product-detail-title">
+    <!-- Organise la galerie et les informations principales sur deux zones. -->
+    <div class="product-detail-layout">
+        <!-- Regroupe l'image principale et les vignettes du produit. -->
+        <div class="product-gallery">
+            <!-- Affiche la première image du produit comme image principale. -->
+            <div class="product-main-image">
+                
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img_principale">
+                
+                <!-- <span class="product-no-image">Aucune image disponible</span> -->
+                
+            </div>
+
+            <!-- Permet de parcourir horizontalement les images supplémentaires. -->
+            <div class="product-thumbnails" aria-label="Images du produit">
+                <div class="product-thumbnail">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }} - image {{ forloop.counter }}"
+                        class="img_secondaires">
+                </div>
+                {% for image in images %}
+                <!-- Affiche chaque image liée au produit sous forme de vignette. -->
+                <div class="product-thumbnail">
+                    <img src="{{ image.image.url }}" alt="{{ product.name }} - image {{ forloop.counter }}"
+                        class="img_secondaires">
+                </div>
+               
+                <!-- Informe le visiteur lorsqu'aucune vignette n'est disponible. -->
+                <!-- <span class="product-no-thumbnail">Aucune vignette disponible</span> -->
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Présente le nom, le prix, la disponibilité et les actions du produit. -->
+        <div class="product-detail-information">
+            <!-- Affiche la catégorie lorsque le produit en possède une. -->
+            {% if product.category %}
+            <p class="product-category">{{ product.category.name }}</p>
+            {% endif %}
+
+            <!-- Affiche le nom principal du produit. -->
+            <h1 id="product-detail-title">{{ product.name }}</h1>
+
+            <!-- Met le prix du produit en évidence. -->
+            <p class="product-price">{{ product.price }} $</p>
+
+            <!-- Affiche la description complète du produit. -->
+            <div class="product-description">
+                {{ product.description|linebreaks }}
+            </div>
+
+            <!-- Indique la disponibilité et la quantité restante. -->
+            <div class="product-availability">
+                {% if product.is_available and product.quantity > 0 %}
+                <p class="product-availability-status product-availability-status-available">En stock</p>
+                <p>{{ product.quantity }} disponible{{ product.quantity|pluralize }}</p>
+                {% else %}
+                <p class="product-availability-status product-availability-status-unavailable">Rupture de stock</p>
+                {% endif %}
+            </div>
+
+            <!-- Regroupe le bouton favori et le bouton visuel d'ajout au panier. -->
+            <div class="product-detail-actions">
+                <!-- Affiche un bouton favori sans activer encore de fonctionnalité. -->
+                <button class="product-favorite-button" type="button"
+                    aria-label="Ajouter {{ product.name }} aux favoris">
+                    <span aria-hidden="true">&#9829;</span>
+                </button>
+
+                <!-- Envoie l'ajout du produit au panier avec une requête POST protégée. -->
+                <form class="product-cart-form" method="post" action="{% url 'cart:add_to_cart' product.slug %}">
+                    {% csrf_token %}
+                    <button
+                        class="product-cart-button{% if not product.is_available or product.quantity < 1 %} product-cart-button-disabled{% endif %}"
+                        type="submit" {% if not product.is_available or product.quantity < 1 %} disabled{% endif %}>
+                        Ajouter au panier <span aria-hidden="true">&#128722;</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Revient a la page precedente du navigateur, comme un bouton retour standard. -->
+            <a class="product-back-link" href="javascript:history.back()">
+                <span aria-hidden="true">&#8592;</span> Retour
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}
+{% block script_js %}
+<!-- Charge le JavaScript qui envoie l'ajout au panier en POST. -->
+<script src="{% static 'cart/js/add_to_card.js' %}"></script>
+<script src="{% static 'catalog/js/product_detail.js' %}"></script>
+{% endblock %}

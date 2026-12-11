@@ -1,0 +1,108 @@
+{% extends 'management/management.html' %}
+{% load static %}
+
+{% block link_css_management %}
+    <link rel="stylesheet" href="{% static 'management/css/management_sales.css' %}">
+{% endblock %}
+
+{% block header_management %}
+    <h1>Ventes livrées</h1>
+    <p>Consultez les commandes livrées et leur chiffre d’affaires.</p>
+{% endblock %}
+
+{% block content_management %}
+    <section class="sales-summary" aria-label="Chiffre d’affaires total">
+        <p>Chiffre d’affaires des commandes livrées</p>
+        <strong>{{ revenue|floatformat:2 }} $</strong>
+        <small>Ce montant n’est pas un bénéfice : le coût d’achat des produits n’est pas encore enregistré.</small>
+    </section>
+
+    <form method="get" class="sales-filter-form">
+        <div class="sales-filter-field">
+            {{ sales_filter_form.date_from.label_tag }}
+            {{ sales_filter_form.date_from }}
+        </div>
+        <div class="sales-filter-field">
+            {{ sales_filter_form.date_to.label_tag }}
+            {{ sales_filter_form.date_to }}
+        </div>
+        <div class="sales-filter-field sales-search-field">
+            {{ sales_filter_form.search.label_tag }}
+            {{ sales_filter_form.search }}
+        </div>
+        <button type="submit">Appliquer</button>
+        <a href="{% url 'management:management_sales' %}">Réinitialiser</a>
+        {% for error in sales_filter_form.non_field_errors %}
+            <p class="sales-filter-error">{{ error }}</p>
+        {% endfor %}
+        {% for field in sales_filter_form %}
+            {% for error in field.errors %}
+                <p class="sales-filter-error">{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+    </form>
+
+    {% if orders %}
+        <div class="sales-order-list">
+            {% for order in orders %}
+                <article class="sales-order-card">
+                    <header class="sales-order-header">
+                        <h2>Commande #{{ order.pk }}</h2>
+                        <span>
+                            {% if order.delivered_at %}
+                                Livrée le {{ order.delivered_at|date:'d/m/Y à H:i' }}
+                            {% else %}
+                                Date de livraison non enregistrée
+                            {% endif %}
+                        </span>
+                    </header>
+
+                    <dl class="sales-customer-details">
+                        <div>
+                            <dt>Client</dt>
+                            <dd>{{ order.first_name }} {{ order.last_name }}</dd>
+                        </div>
+                        <div>
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:{{ order.phone }}">{{ order.phone }}</a></dd>
+                        </div>
+                        <div>
+                            <dt>E-mail</dt>
+                            <dd><a href="mailto:{{ order.email }}">{{ order.email }}</a></dd>
+                        </div>
+                        <div>
+                            <dt>Adresse</dt>
+                            <dd>{{ order.address }}, {{ order.quartier }}, {{ order.city }}</dd>
+                        </div>
+                        <div>
+                            <dt>Total de la commande</dt>
+                            <dd>{{ order.sales_total|floatformat:2 }} $</dd>
+                        </div>
+                    </dl>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="sales-empty">
+            {% if sales_filter_form.errors %}
+                Corrigez les filtres pour afficher les résultats.
+            {% elif sales_filter_applied %}
+                Aucune commande livrée ne correspond à ces critères.
+            {% else %}
+                Aucune commande livrée pour le moment.
+            {% endif %}
+        </p>
+    {% endif %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="sales-pagination" aria-label="Pagination des ventes">
+            {% if page_obj.has_previous %}
+                <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Précédent</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Suivant</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

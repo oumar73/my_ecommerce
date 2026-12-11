@@ -1,0 +1,51 @@
+{% extends 'management/management.html' %}
+{% load static %}
+
+{% block link_css_management %}
+    <link rel="stylesheet" href="{% static 'management/css/dashboard.css' %}">
+{% endblock %}
+
+{% block header_management %}
+    <h1>Tableau de bord</h1>
+    <p>Un aperçu de votre boutique et des raccourcis vers sa gestion.</p>
+{% endblock %}
+
+{% block content_management %}
+    <section class="dashboard-statistics" aria-label="Statistiques de la boutique">
+        <article class="dashboard-stat-card">
+            <span>Produits actifs</span>
+            <strong>{{ product_count }}</strong>
+            <a href="{% url 'management:management_product_list' %}">Gérer les produits</a>
+        </article>
+        <article class="dashboard-stat-card">
+            <span>Produits archivés</span>
+            <strong>{{ archived_product_count }}</strong>
+            <a href="{% url 'management:management_product_list' %}">Consulter les produits</a>
+        </article>
+        <article class="dashboard-stat-card">
+            <span>Catégories</span>
+            <strong>{{ category_count }}</strong>
+            <a href="{% url 'management:management_category_list' %}">Gérer les catégories</a>
+        </article>
+        <article class="dashboard-stat-card">
+            <span>Commandes au total</span>
+            <strong>{{ order_count }}</strong>
+            <a href="{% url 'management:management_order_list' %}">Voir les commandes</a>
+        </article>
+        <article class="dashboard-stat-card">
+            <span>Commandes en attente</span>
+            <strong>{{ pending_order_count }}</strong>
+            <a href="{% url 'management:management_order_list' %}?status=pending">Traiter les commandes</a>
+        </article>
+        <article class="dashboard-stat-card">
+            <span>Commandes livrées</span>
+            <strong>{{ delivered_order_count }}</strong>
+            <a href="{% url 'management:management_sales' %}">Voir les ventes</a>
+        </article>
+        <article class="dashboard-stat-card dashboard-revenue-card">
+            <span>Chiffre d’affaires livré</span>
+            <strong>{{ delivered_revenue|floatformat:2 }} $</strong>
+            <a href="{% url 'management:management_sales' %}">Consulter les ventes</a>
+        </article>
+    </section>
+{% endblock %}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'management/css/management.css' %}">
+    <link rel="stylesheet" href="{% static 'notification/css/notification.css' %}">
+    {% block link_css_management %} {% endblock %}
+</head>
+<body>
+
+
+    
+    <main class="management_main">
+        <!-- Barre de navigation de la page management -->
+        <section class="nav_barre_management">
+            <div class="logo_shop"> 
+                <!-- Logo et nom de la boutique. Le chemin de l'image sera remplace par l'utilisateur. -->
+                {% include 'partial/content_logo_shop.html' %}
+            </div>
+            <div class="links_management nav-links">
+                <a href="{% url 'management:management' %}">Dashboard</a>
+                <a href="{% url 'management:management_product_list' %}">Product List</a>
+                <a href="{% url 'management:management_category_list' %}">Categories</a>
+                <a href="{% url 'management:management_order_list' %}">Orders</a>
+                <a href="{% url 'management:management_sales' %}">Sales</a>
+                <a href="#">Settings</a>
+                <a href="{% url 'catalog:home' %}">home</a>
+                <a href="{% url 'logout' %}" data-logout-confirm>Log Out</a>
+            </div>
+            <button
+                type="button"
+                class="btn-navbar-toggle"
+                aria-label="Ouvrir ou fermer le menu de gestion"
+                style="display: none;"
+            >|||</button>
+        </section>
+
+        <!-- contenu droite de la page management -->
+        <section class="management_content_section">
+            <header>
+                <div>
+                    {% block header_management %}
+                        
+                    {% endblock %}
+                </div>
+                
+            </header>
+            <!-- afficher les messages d'erreur ou de succès -->
+            {% if messages %}
+                <div>
+                    {% for message in messages %}
+                        <p>{{message}}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <!-- contenu changeant de l'applicatio dashboard -->
+            <section class="content_management_change">
+                {% block content_management %}
+
+                {% endblock %}
+            </section>
+            
+
+
+        </section>
+    </main>
+
+
+
+    <footer>
+        <!-- Contenu principal du footer de la boutique. -->
+        {% include 'partial/content_footer.html' %}
+    </footer>
+    {% include 'partial/logout_confirmation.html' %}
+    {% include 'notification/toast_container.html' %}
+    <div class="div_confirmation_delete_product" data-product-delete-modal hidden>
+        <section
+            class="product-delete-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-delete-title"
+        >
+            <h2 id="product-delete-title">Confirmer l’action</h2>
+            <p data-product-delete-message></p>
+            <p class="product-delete-error" data-product-delete-error role="alert" hidden></p>
+            <form action="{% url 'management:del_product' %}" class="form_delete_product" method="post" data-product-delete-form>
+            {% csrf_token %}
+                <input type="hidden" name="slug">
+                <div class="product-delete-actions">
+                    <button class="product-delete-confirm" type="submit">Confirmer</button>
+                    <button class="div_confirmation_delete_product_btn_non" type="button" data-product-delete-cancel>Annuler</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/logout_confirmation.js' %}"></script>
+    <script src="{% static 'notification/js/notification.js' %}"></script>
+    {% block link_js_management %}  {% endblock %}
+</body>
+</html>

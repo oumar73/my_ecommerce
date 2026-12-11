@@ -1,0 +1,150 @@
+/* Centre la page d'inscription sous la barre de navigation. */
+.account-page {
+    display: flex;
+    justify-content: center;
+    padding: 72px 24px;
+    background: #f5f8fd;
+}
+
+/* Cree une carte simple pour mettre le formulaire en valeur. */
+.account-card {
+    width: min(100%, 520px);
+    padding: 42px;
+    border: 1px solid #e1e8f4;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(23, 43, 85, 0.08);
+}
+
+/* Centre le titre et le texte de presentation. */
+.account-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Style le petit texte situe au-dessus du titre. */
+.account-eyebrow {
+    margin: 0 0 8px;
+    color: #1769ff;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Definit le titre principal de la page. */
+.account-heading h1 {
+    margin: 0 0 10px;
+    color: #172b55;
+    font-size: 30px;
+}
+
+/* Definit le texte descriptif sous le titre. */
+.account-heading p:last-child {
+    margin: 0;
+    color: #6d7c99;
+}
+
+/* Ajoute un espacement entre les blocs div generes par le formulaire Django. */
+.account-form>div {
+    margin-bottom: 18px;
+}
+
+/* Affiche le label du champ au-dessus de son input. */
+.account-form>div label {
+    display: block;
+    margin-bottom: 8px;
+    color: #263a63;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Style les champs generes automatiquement par Django. */
+.account-form input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ccd7e8;
+    border-radius: 6px;
+    color: #172b55;
+    font: inherit;
+}
+
+/* Met en evidence le champ actuellement selectionne. */
+.account-form input:focus {
+    outline: 2px solid rgba(23, 105, 255, 0.2);
+    border-color: #1769ff;
+}
+
+/* Affiche les erreurs du formulaire de maniere lisible. */
+.account-form .errorlist {
+    margin: 8px 0 0;
+    padding: 0;
+    color: #c0392b;
+    font-size: 13px;
+    list-style: none;
+}
+
+/* Style le bouton d'envoi du formulaire. */
+.account-form input[type="submit"] {
+    margin-top: 8px;
+    border: 0;
+    background: #1769ff;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Assombrit le bouton lorsque la souris passe dessus. */
+.account-form input[type="submit"]:hover {
+    background: #0d54d6;
+}
+
+/* Centre les liens situes sous le formulaire. */
+.account-links {
+    margin-top: 24px;
+    text-align: center;
+}
+
+/* Style le texte qui accompagne le lien de connexion. */
+.account-links p {
+    margin: 0 0 12px;
+    color: #6d7c99;
+    font-size: 14px;
+}
+
+/* Definit l'apparence des liens de connexion et d'accueil. */
+.account-links a {
+    color: #1769ff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Souligne les liens lorsqu'ils sont survoles. */
+.account-links a:hover {
+    text-decoration: underline;
+}
+
+/* Organise verticalement les liens specifiques au formulaire de connexion. */
+.login-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Retire la marge du paragraphe pour conserver un espacement regulier. */
+.login-links p {
+    margin: 0;
+}
+
+/* Met en valeur le lien de recuperation du mot de passe. */
+.forgot-password-link {
+    font-size: 13px;
+}
+
+/* Separe visuellement le lien d'accueil des liens lies au compte. */
+.home-link {
+    padding-top: 4px;
+    border-top: 1px solid #e1e8f4;
+    width: 100%;
+}

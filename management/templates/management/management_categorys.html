@@ -1,0 +1,78 @@
+{% extends 'management/management.html' %}
+{% load static %}
+
+
+{% block header_management %}
+    <nav aria-label="Fil d’Ariane">
+        <span>Catalogue</span>
+        <span aria-current="page"> / Catégories</span>
+    </nav>
+    <h1>Catégories</h1>
+    <p>Organisez les produits de votre boutique par catégories.</p>
+    <a href="{% url 'management:add_category' %}">Ajouter une catégorie</a>
+{% endblock %}
+
+{% block content_management %}
+    <link rel="stylesheet" href="{% static 'management/css/management_categorys.css' %}">
+
+    <section class="management_categories" aria-labelledby="categories-list-title">
+        <div class="management_categories_heading">
+            <h2 id="categories-list-title">Catégories enregistrées</h2>
+            <span>{{ categorys|length }} catégorie{{ categorys|length|pluralize }}</span>
+        </div>
+
+        <ul class="management_categories_list">
+            {% for category in categorys %}
+                <li class="management_category_card">
+                    <a
+                        class="management_category_name"
+                        href="{% url 'management:management_product_list' %}?category={{ category.slug }}"
+                    >
+                        {{ category.name }}
+                        <span>Voir les produits de cette catégorie</span>
+                    </a>
+                    <div class="management_category_actions">
+                        <a href="{% url 'management:modify_category' category.slug %}">Modifier</a>
+                        <button
+                            class="management_category_delete"
+                            type="button"
+                            data-category-slug="{{ category.slug }}"
+                            data-category-name="{{ category.name }}"
+                        >
+                            Supprimer
+                        </button>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="management_categories_empty">
+                    Aucune catégorie n’est encore enregistrée.
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <div class="category-delete-modal" data-category-delete-modal hidden>
+        <section
+            class="category-delete-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="category-delete-title"
+        >
+            <h2 id="category-delete-title">Supprimer cette catégorie ?</h2>
+            <p data-category-delete-message></p>
+            <p class="category-delete-error" data-category-delete-error role="alert" hidden></p>
+            <form action="{% url 'management:del_category' %}" method="post" data-category-delete-form>
+                {% csrf_token %}
+                <input type="hidden" name="slug">
+                <div class="category-delete-actions">
+                    <button class="category-delete-confirm" type="submit">Oui, supprimer</button>
+                    <button class="category-delete-cancel" type="button" data-category-delete-cancel>Annuler</button>
+                </div>
+            </form>
+        </section>
+    </div>
+{% endblock %}
+
+{% block link_js_management %}
+    <script src="{% static 'management/js/management_categories.js' %}" defer></script>
+{% endblock %}

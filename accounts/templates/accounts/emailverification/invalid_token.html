@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+<!-- Informe l'utilisateur que le lien de verification est invalide ou expire. -->
+{% load static %}
+
+{% block content %}
+<!-- Charge la feuille de style dediee a la verification email. -->
+<link rel="stylesheet" href="{% static 'accounts/css/emailverification.css' %}">
+
+<!-- Conteneur du message d'erreur. -->
+<section class="email-verification-page">
+    <!-- Carte qui explique le probleme rencontre avec le lien. -->
+    <div class="email-verification-card email-verification-error">
+        <!-- Message affiche pour un token non valide. -->
+        <h1>Lien de vérification invalide</h1>
+        <p>Ce lien est invalide, expiré ou a déjà été utilisé.</p>
+        <a href="{% url 'inscription' %}">Retour à l'inscription</a>
+    </div>
+</section>
+{% endblock %}

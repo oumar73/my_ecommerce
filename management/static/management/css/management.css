@@ -1,0 +1,190 @@
+/* Donne a l'espace de gestion la palette bleue deja utilisee par la boutique. */
+body {
+    background: #f5f8ff;
+}
+
+/* Separe la navigation laterale de la zone de contenu. */
+main {
+    display: grid;
+    grid-template-columns: 20% 80%;
+    height: 100vh;
+}
+
+/* Met en valeur la navigation avec le bleu fonce de l'identite visuelle. */
+main .nav_barre_management {
+    position: relative;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    min-width: 0;
+    padding: 28px 20px;
+    background: #172b55;
+}
+
+/* Garde les liens de chaque groupe empiles et faciles a parcourir. */
+main .nav_barre_management>div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+main .nav_barre_management .links_management.nav-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Assure un bon contraste pour le logo affiche sur le fond sombre. */
+.nav_barre_management .brand {
+    color: #ffffff;
+    font-size: 21px;
+}
+
+/* Cree des liens de navigation spacieux, avec un retour visuel au survol. */
+main .nav_barre_management a:not(.brand) {
+    display: block;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #c7d3ed;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Utilise le bleu clair de la palette pour distinguer le lien survole. */
+main .nav_barre_management a:not(.brand):hover {
+    background: #304875;
+    color: #ffffff;
+}
+
+/* Donne de l'espace au contenu et evite qu'il deborde de sa colonne. */
+main .management_content_section {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    margin: 28px;
+}
+
+/* Presente l'en-tete de chaque page comme un panneau blanc lisible. */
+main .management_content_section>header {
+    padding: 24px 28px;
+    border: 1px solid #dfeaf6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgb(23 43 85 / 6%);
+}
+
+/* Harmonise les titres et textes des en-tetes avec la palette du site. */
+main .management_content_section>header h1 {
+    margin: 0 0 8px;
+    color: #172b55;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main .management_content_section>header p {
+    margin: 0 0 16px;
+    color: #4f6287;
+    line-height: 1.6;
+}
+
+/* Habille les actions presentes dans les en-tetes avec le bleu principal. */
+main .management_content_section>header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #1769ff;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+}
+
+/* Assombrit legerement le bouton au survol, sans changer sa mise en page. */
+main .management_content_section>header a:hover {
+    background: #1458d4;
+}
+
+/* Laisse les pages internes utiliser l'espace restant et defiler si necessaire. */
+main .content_management_change {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    margin-top: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #1769ff #e2edff;
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 100vh;
+    }
+
+    main .nav_barre_management {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px;
+    }
+
+    main .nav_barre_management .links_management.nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+        background: #172b55;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            transform 250ms ease,
+            opacity 250ms ease,
+            visibility 0s linear 250ms;
+    }
+
+    main .nav_barre_management .links_management.nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition-delay: 0s;
+    }
+
+    main .management_content_section {
+        min-height: 0;
+        margin: 20px 16px;
+    }
+
+    main .content_management_change {
+        overflow: visible;
+    }
+}
+
+@media (max-width: 560px) {
+    main .nav_barre_management {
+        padding: 10px 12px;
+    }
+
+    main .nav_barre_management .brand {
+        font-size: 18px;
+    }
+
+    main .management_content_section {
+        margin: 16px 10px;
+    }
+}

@@ -1,0 +1,37 @@
+<article class="catalog-product-card">
+    <!-- Regroupe l'image et le bouton favori dans un même bloc positionné. -->
+    <div class="catalog-product-visual">
+        <!-- Affiche la première image préchargée pour le produit. -->
+        
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        
+        <!-- <span class="catalog-product-no-image">Aucune image</span> -->
+        
+
+        <!-- Affiche le bouton favori sans activer encore de fonctionnalité. -->
+        <button class="catalog-product-favorite" type="button" aria-label="Ajouter {{ product.name }} aux favoris">
+            <span aria-hidden="true">&#9829;</span>
+        </button>
+    </div>
+
+    <!-- Présente le nom et le prix du produit. -->
+    <div class="catalog-product-information">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.price }} $</p>
+    </div>
+
+    <!-- Place les deux actions en bas de la carte. -->
+    <div class="catalog-product-actions">
+        <!-- Envoie l'ajout du produit au panier avec une requête POST protégée. -->
+        <form class="catalog-cart-form" method="post" action="{% url 'cart:add_to_cart' product.slug %}">
+            {% csrf_token %}
+            <button class="catalog-cart-button" type="submit">
+                Ajouter au panier <span aria-hidden="true">&#128722;</span>
+            </button>
+        </form>
+        <!-- Ajoute l'origine dans l'URL pour adapter le bouton de retour de la page détail. -->
+        <a class="catalog-details-button" href="{% url 'catalog:product_detail' product.slug %}">
+            Voir les détails <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</article>

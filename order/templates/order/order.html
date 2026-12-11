@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'order/css/order.css' %}">
+<link rel="stylesheet" href="{% static 'order/css/order_confirmation.css' %}">
+
+<!-- Présente les coordonnées et les articles avant la validation de commande. -->
+<main class="checkout-page">
+    <header class="checkout-heading">
+        <h1>Finaliser ma commande</h1>
+        <p>Vérifiez vos coordonnées et le contenu de votre panier.</p>
+        <!-- Revient à la page précédente dans l'historique du navigateur. -->
+        <button class="checkout-back-button" type="button" onclick="history.back()">
+            <span aria-hidden="true">&#8592;</span> Retour
+        </button>
+    </header>
+
+    <div class="checkout-layout">
+        <section class="checkout-form-section" aria-labelledby="checkout-contact-title">
+            <h2 id="checkout-contact-title">Coordonnées de livraison</h2>
+            <!-- Regroupe les champs, la protection CSRF et le bouton de validation. -->
+            <form class="checkout-form" method="post" action="{% url 'order:order' %}">
+                {% csrf_token %}
+                <div class="checkout-form-fields">
+                    {{ form }}
+                </div>
+                <button class="checkout-submit-button" type="submit">Confirmer ma commande</button>
+            </form>
+        </section>
+
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+            <h2 id="checkout-summary-title">Récapitulatif du panier</h2>
+            {% for line in order_lines %}
+            <!-- Présente le produit, la quantité et son sous-total. -->
+            <div class="checkout-order-line">
+                <div>
+                    <p class="checkout-order-line-name">{{ line.item.product.name }}</p>
+                    <p class="checkout-order-line-details">{{ line.item.quantity }} × {{ line.item.product.price }} $
+                    </p>
+                </div>
+                <p class="checkout-order-line-total">{{ line.subtotal }} $</p>
+            </div>
+            {% endfor %}
+
+            <!-- Affiche le montant total sans encore créer de commande. -->
+            <p class="checkout-total">
+                <span>Total</span>
+                <span>{{ order_total }} $</span>
+            </p>
+        </aside>
+    </div>
+</main>
+{% endblock %}

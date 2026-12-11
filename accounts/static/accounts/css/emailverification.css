@@ -1,0 +1,51 @@
+/* Centre les pages liees a la verification de l'adresse email. */
+.email-verification-page {
+    display: flex;
+    justify-content: center;
+    padding: 72px 24px;
+    background: #f5f8fd;
+}
+
+/* Cree une carte commune pour les messages de verification. */
+.email-verification-card {
+    width: min(100%, 560px);
+    padding: 44px;
+    border: 1px solid #e1e8f4;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(23, 43, 85, 0.08);
+    text-align: center;
+}
+
+/* Definit le titre principal de la carte. */
+.email-verification-card h1 {
+    margin: 0 0 16px;
+    color: #172b55;
+    font-size: 28px;
+}
+
+/* Definit le style des messages explicatifs. */
+.email-verification-card p {
+    margin: 0 0 12px;
+    color: #6d7c99;
+    line-height: 1.6;
+}
+
+/* Signale visuellement un lien de verification invalide. */
+.email-verification-error h1 {
+    color: #c0392b;
+}
+
+/* Style le lien de retour vers l'inscription. */
+.email-verification-card a {
+    display: inline-block;
+    margin-top: 16px;
+    color: #1769ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Souligne le lien lorsqu'il est survole. */
+.email-verification-card a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block script_js %}
+<!-- Charge le JavaScript qui actualise les resultats sans recharger la page. -->
+<script src="{% static 'search/js/search.js' %}"></script>
+<!-- Charge le JavaScript qui envoie les ajouts au panier en POST. -->
+<script src="{% static 'cart/js/add_to_card.js' %}"></script>
+{% endblock %}
+
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'catalog/css/style.css' %}">
+
+<section>
+    {% include 'search/partial/form_search.html' %}
+</section>
+<!-- Applique le même fond et les mêmes espacements que la section produits de l'accueil. -->
+<section class="catalog-products" aria-label="Tous les produits">
+    <!-- Organise tous les produits dans la grille déjà définie par style.css. -->
+    <div class="catalog-products-grid" data-search-results>
+        {% for product in products %}
+            <!-- Regroupe les informations et les actions d'un produit. -->
+            {% include 'catalog/partial/card_product.html' %}
+        {% empty %}
+            <!-- Informe le visiteur lorsqu'aucun produit n'est disponible. -->
+            <p class="catalog-products-empty">Aucun produit disponible.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

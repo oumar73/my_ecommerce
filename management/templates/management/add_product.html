@@ -1,0 +1,100 @@
+{% extends 'management/management.html' %}
+{% load static %}
+{% block header_management %}
+    <h1>
+        {% if product %}
+            Modifier le produit
+        {% else %}
+            Ajouter un produit
+        {% endif %}
+    </h1>
+    <p>Renseignez les informations du nouveau produit.</p>
+{% endblock %}
+
+{% block content_management %}
+
+        <link rel="stylesheet" href="{% static 'management/css/product_form.css' %}">
+
+
+
+        <!-- Ajoute une classe propre au formulaire sans remplacer les classes utilisées par le JavaScript. -->
+        <form class="product_form" action="{% if product %}{% url 'management:modify_product' product.slug %}{%else%}{% url 'management:add_product' %}{%endif%}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div>
+                <h3>{{form.category.label}}</h3>
+                {{form.category}}
+            </div>
+            <div>
+                <h3>{{form.name.label}}</h3>
+                {{form.name}}
+            </div>
+            <div>
+                <h3>{{form.description.label}}</h3>
+                {{form.description}}
+            </div>
+            <div>
+                <h3>{{form.price.label}}</h3>
+                {{form.price}}
+            </div>
+            <div>
+                <h3>{{form.quantity.label}}</h3>
+                {{form.quantity}}
+            </div>
+            
+            <div class="div_product_image">
+                <h3>Image principale du produit, obligatoire :</h3>
+                {{form.image}}
+                <div class="product_preview_image">
+                    {% if product %}
+                        <img src="{{product.image.url}}" alt="">
+                    {% else %}
+                        <p>Chosissez une image principale.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <h3>Choisissez les images secondaires du produit (facultatif):</h3>
+                {{form_images}}
+                {% if product %}
+                    <div class="div_anciennes_image_secondaire">
+                        {% for img in img_product %}
+                            <div>
+                                <img src="{{img.image.url}}" alt="{{img.product.name}}">
+                                <button type="button" class="btn_product_delete_img" data-id_img="{{img.id}}">Supprimer</button>
+                            </div>
+                        {% empty %}
+                            <p>Auccune image secondaire.</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="div_nouvelles_image_secondaire">
+
+                </div>
+                <button class="btn_add_products_img_secondaires" type="button">Ajouter des images secondaires</button>
+            </div>
+            <div>
+                <h3>Disponibilité du produit :</h3>
+                {{form.is_available}}
+            </div>
+            <div>
+                <h3>{{ form.is_archived.label }}</h3>
+                {{ form.is_archived }}
+            </div>
+            
+
+
+            <!-- {{form}} -->
+
+            <!-- Groupe les actions principales pour les aligner sur une même ligne. -->
+            <div class="product_form_actions">
+                <input class="product_form_submit" type="submit" value="{% if product %}Modifier{% else %}Ajouter{%endif%} ">
+                <a class="product_form_cancel" href="javascript:history.back()">Annuler</a>
+            </div>
+        </form>
+        
+{% endblock %}
+
+{% block link_js_management %}
+    <script src="{% static 'management/js/management_products.js' %}"></script>
+{% endblock %}

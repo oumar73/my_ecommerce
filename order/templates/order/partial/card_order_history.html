@@ -1,0 +1,59 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'order/css/order.css' %}">
+<link rel="stylesheet" href="{% static 'order/css/card_order_history.css' %}">
+<div class="order-page">
+    <div class="order-header">
+        <h1>Mes commandes</h1>
+    </div>
+
+    <form method="get" class="order-status-filter">
+        {{ status_filter_form.status.label_tag }}
+        {{ status_filter_form.status }}
+        {% for error in status_filter_form.status.errors %}
+            <p class="form-error">{{ error }}</p>
+        {% endfor %}
+        <a class="order-filter-reset" href="{% if is_staff %}{% url 'management:management_order_list' %}{% else %}{% url 'order:orders_history' %}{% endif %}">Tout afficher</a>
+    </form>
+
+    <p class="order-filter-error" role="alert" aria-live="assertive" hidden>
+        Impossible de charger les commandes. Vérifiez votre connexion et réessayez.
+    </p>
+
+    <div class="order-filter-results" aria-live="polite">
+    {% if orders %}
+    <div class="order-list">
+        {% for order in orders %}
+            <article class="order-card order-summary-card">
+                <div class="order-summary-header">
+                    <div>
+                        <strong>Commande du {{ order.created_at|date:'d/m/Y' }}</strong>
+                        <div class="order-item-details">
+                            {{ order.items.count }} article{{ order.items.count|pluralize }}
+                        </div>
+                    </div>
+                    <span class="order-tag">{{ order.get_status_display }}</span>
+                </div>
+
+                <div class="order-summary-meta">
+                    <div>Total : <strong>{{ order.total }} $</strong></div>
+                    <a class="order-primary-button" href="{% if is_staff %}{% url 'management:management_order_detail' order.pk %}{% else %}{% url 'order:order_detail' order.pk %}{% endif %}">Détail</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="order-empty">
+        {% if status_filter_applied %}
+            Aucune commande ne correspond à ce statut.
+        {% elif status_filter_form.errors %}
+            Le filtre est invalide, aucune commande ne peut être affichée.
+        {% elif is_staff %}
+            Aucune commande enregistrée.
+        {% else %}
+            Vous n’avez pas encore de commande.
+        {% endif %}
+    </div>
+    {% endif %}
+    </div>
+</div>
+<script src="{% static 'order/js/order_history_filter.js' %}" defer></script>

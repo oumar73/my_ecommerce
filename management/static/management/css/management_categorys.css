@@ -1,0 +1,233 @@
+.management_categories {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 0 1.5rem;
+}
+
+.management_categories_heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.management_categories_heading h2 {
+    margin: 0;
+    color: #172b55;
+    font-size: 1.2rem;
+}
+
+.management_categories_heading span {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #dfeaf6;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #4f6287;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.management_categories_list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dfeaf6;
+    border-radius: 14px;
+    background: #ffffff;
+    list-style: none;
+}
+
+.management_category_card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid #e8eff8;
+    background: #ffffff;
+    transition: background-color 160ms ease;
+}
+
+.management_category_card:hover {
+    background: #f8faff;
+}
+
+.management_category_card:last-child {
+    border-bottom: 0;
+}
+
+.management_category_name {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    color: #172b55;
+    font-size: 1.05rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.management_category_name span {
+    color: #687b9c;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.management_category_name:hover,
+.management_category_name:focus-visible {
+    color: #1769ff;
+}
+
+.management_category_actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.management_category_actions a,
+.management_category_actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dfeaf6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1769ff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.management_category_actions a:hover,
+.management_category_actions a:focus-visible {
+    border-color: #1769ff;
+    background: #edf4ff;
+}
+
+.management_category_actions button {
+    border-color: #f0d7d5;
+    color: #a12b24;
+}
+
+.management_category_actions button:hover,
+.management_category_actions button:focus-visible {
+    border-color: #d98b86;
+    background: #fff5f4;
+}
+
+.category-delete-modal {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(23 43 85 / 48%);
+}
+
+.category-delete-modal[hidden],
+.category-delete-error[hidden] {
+    display: none;
+}
+
+.category-delete-dialog {
+    width: min(100%, 440px);
+    padding: 1.5rem;
+    border: 1px solid #dfeaf6;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 20px 55px rgb(23 43 85 / 22%);
+}
+
+.category-delete-dialog h2 {
+    margin: 0 0 0.75rem;
+    color: #172b55;
+    font-size: 1.25rem;
+}
+
+.category-delete-dialog p {
+    color: #4f6287;
+    line-height: 1.5;
+}
+
+.category-delete-error {
+    padding: 0.75rem;
+    border: 1px solid #f0d7d5;
+    border-radius: 8px;
+    background: #fff5f4;
+    color: #a12b24 !important;
+}
+
+.category-delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+}
+
+.category-delete-actions button {
+    min-height: 2.6rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #dfeaf6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172b55;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.category-delete-actions .category-delete-confirm {
+    border-color: #b42318;
+    background: #b42318;
+    color: #ffffff;
+}
+
+.category-delete-actions .category-delete-confirm:hover {
+    border-color: #8f1c13;
+    background: #8f1c13;
+}
+
+.category-delete-actions button:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 28%);
+    outline-offset: 2px;
+}
+
+.management_category_name:focus-visible,
+.management_category_actions a:focus-visible,
+.management_category_actions button:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 24%);
+    outline-offset: 2px;
+}
+
+.management_categories_empty {
+    grid-column: 1 / -1;
+    padding: 1.25rem;
+    border: 1px dashed #c7d7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #4f6287;
+}
+
+@media (max-width: 600px) {
+    .management_category_card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .management_category_actions {
+        justify-content: flex-start;
+    }
+}

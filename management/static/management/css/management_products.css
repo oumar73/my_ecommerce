@@ -1,0 +1,241 @@
+.management_produit_en_tete_table_products {
+    /* border:1px solid red !important; */
+    border: 1px solid #d8e4f4;
+    border-radius: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    box-shadow: 0 8px 24px rgb(23 43 85 / 10%);
+}
+
+.management_produit_en_tete_table_products table {
+    /* padding: 10px; */
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    
+
+    th {
+        border: 1px solid #d8e4f4;
+        /* border:1px solid red !important; */
+    }
+
+    tr {
+        border: 1px solid #d8e4f4;
+        
+    }
+
+    td {
+        text-align: center;
+        border: 1px solid #d8e4f4;
+
+    }
+
+    .img_name {
+        display: flex;
+        border: 1px solid #d8e4f4;
+        justify-content: start;
+        align-items: center;
+        gap: 10px;
+        padding-left: 10px;
+
+        img {
+            width: 50px;
+        }
+
+    }
+}
+
+/* Harmonise la bordure du tableau avec la palette bleue de la boutique. */
+.management_produit_en_tete_table_products table[data-search-results] {
+    border-color: #d8e4f4 !important;
+    /* order: 1px solid red ; */
+}
+.management_produit_en_tete_table_products .product_from_manager td:last-child{
+    /* border: 1px solid red; */
+    max-width: 150px;
+}
+/* .col_actions{
+    border: 1px solid blue !important;
+    
+} */
+/* Met en forme les actions de chaque produit comme des boutons compacts. */
+.management_produit_en_tete_table_products .product_from_manager td:last-child a,
+.management_produit_en_tete_table_products .product_from_manager td:last-child button {
+    /* display: inline-flex;
+    align-items: center;
+    justify-content: center; */
+
+    /* min-height: 36px; */
+    /* margin: 4px; */
+    padding: 7px 12px;
+    border: 1px solid #1769ff;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1769ff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+/* Distingue le lien de modification avec la couleur principale de la boutique. */
+.management_produit_en_tete_table_products .product_from_manager td:last-child a:not(.btns_delete_product):hover {
+    background: #1769ff;
+    color: #ffffff;
+}
+
+/* Signale le caractere destructif du lien de suppression. */
+.management_produit_en_tete_table_products .product_from_manager td:last-child a.btns_delete_product {
+    border-color: #b42318;
+    color: #b42318;
+}
+
+.management_produit_en_tete_table_products .product_from_manager td:last-child button.btns_delete_product {
+    border-color: #b42318;
+    color: #b42318;
+}
+
+.management_produit_en_tete_table_products .product_from_manager td:last-child a.btns_delete_product:hover,
+.management_produit_en_tete_table_products .product_from_manager td:last-child button.btns_delete_product:hover {
+    background: #b42318;
+    color: #ffffff;
+}
+
+/* Conserve un repere visible lors de l'utilisation au clavier. */
+.management_produit_en_tete_table_products .product_from_manager td:last-child a:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 30%);
+    outline-offset: 2px;
+}
+
+.management_produit_en_tete_table_products .product_from_manager td:last-child button:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 30%);
+    outline-offset: 2px;
+}
+
+/* Aligne les liens de pagination sous le tableau. */
+.management_products_pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+}
+
+/* Met en forme les liens precedent et suivant comme des boutons legers. */
+.management_products_pagination a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #1769ff;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1769ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Renforce le contraste du lien quand il est survole. */
+.management_products_pagination a:hover {
+    background: #1769ff;
+    color: #ffffff;
+}
+
+.div_confirmation_delete_product{
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(23 43 85 / 48%);
+}
+
+.div_confirmation_delete_product[hidden],
+.product-delete-error[hidden],
+.product-delete-notice[hidden] {
+    display: none;
+}
+
+.product-delete-dialog {
+    width: min(440px, 100%);
+    padding: 24px;
+    border: 1px solid #d8e4f4;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgb(23 43 85 / 20%);
+}
+
+.product-delete-dialog h2 {
+    margin: 0 0 12px;
+    color: #172b55;
+    font-size: 1.25rem;
+}
+
+.product-delete-dialog p {
+    margin: 0 0 16px;
+    color: #172b55;
+    line-height: 1.5;
+}
+
+.product-delete-dialog .product-delete-error {
+    padding: 12px;
+    border: 1px solid #f0d7d5;
+    border-radius: 8px;
+    background: #fff5f4;
+    color: #a12b24;
+}
+
+.product-delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.product-delete-actions button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #d8e4f4;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.product-delete-actions .product-delete-confirm {
+    border-color: #b42318;
+    background: #b42318;
+    color: #ffffff;
+}
+
+.product-delete-actions .product-delete-confirm:hover {
+    border-color: #8f1c13;
+    background: #8f1c13;
+}
+
+.product-delete-actions .div_confirmation_delete_product_btn_non {
+    background: #ffffff;
+    color: #172b55;
+}
+
+.product-delete-actions .div_confirmation_delete_product_btn_non:hover {
+    border-color: #c8d9f2;
+    background: #eef4ff;
+}
+
+.product-delete-actions button:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 35%);
+    outline-offset: 3px;
+}
+
+.product-delete-notice {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid #b8e3d4;
+    border-radius: 8px;
+    background: #effaf6;
+    color: #176b50;
+}

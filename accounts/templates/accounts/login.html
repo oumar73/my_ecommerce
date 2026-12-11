@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Charge la feuille de style partagee avec le formulaire d'inscription. -->
+<link rel="stylesheet" href="{% static 'accounts/css/accountform.css' %}">
+
+<!-- Conteneur principal de la page de connexion. -->
+<section class="account-page">
+    <!-- Carte contenant le titre et le formulaire de connexion. -->
+    <div class="account-card">
+        <!-- Titre et texte de presentation du formulaire. -->
+        <div class="account-heading">
+            <p class="account-eyebrow">Bienvenue</p>
+            <h1>Connexion</h1>
+            <p>Connectez-vous a votre compte.</p>
+        </div>
+
+        <!-- Formulaire Django affiche avec le rendu par defaut. -->
+        <form class="account-form" action="{% url 'login' %}" method="post">
+            <!-- Protection contre les requetes CSRF. -->
+            {% csrf_token %}
+
+            <!-- Affichage automatique des labels et des champs du formulaire. -->
+            {{form}}
+            <!-- Conserve la destination demandee pour la vue de connexion. -->
+            {% if next %}
+            <input type="hidden" name="next" value="{{next}}">
+            {% endif %}
+            <!-- Bouton d'envoi du formulaire de connexion. -->
+            <input type="submit" value="Se connecter">
+        </form>
+
+        <!-- Regroupe les liens secondaires de la page de connexion. -->
+        <div class="account-links login-links">
+            <!-- Lien temporaire vers la recuperation du mot de passe. -->
+            <a class="forgot-password-link" href="{% url 'AskEmailResetPassword' %}">Mot de passe oublie ?</a>
+
+            <!-- Lien vers le formulaire d'inscription pour les nouveaux utilisateurs. -->
+            <p>Vous n'avez pas encore de compte ? <a href="{% url 'inscription' %}">Creer un compte</a></p>
+
+            <!-- Lien vers la page d'accueil de la boutique. -->
+            <a class="home-link" href="{% url 'catalog:home' %}">Retour a l'accueil</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

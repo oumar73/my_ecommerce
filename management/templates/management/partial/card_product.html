@@ -1,0 +1,60 @@
+<tr class="product_from_manager{% if product.is_archived %} product_archived{% endif %}" data-slug="{{product.slug}}" data-archived="{{ product.is_archived|yesno:'true,false' }}">
+    <!-- colone produit : nom et image -->
+    <td class="img_name">
+        <!-- Affiche la première image préchargée pour le produit. -->
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+        <!-- <span class="catalog-product-no-image">Aucune image</span> -->
+
+        <h4>{{product.name}}</h4>
+    </td>
+    <!-- colone nom -->
+    <td>
+        <h4>{{product.category.name}}</h4>
+    </td>
+    <!-- colone prix -->
+    <td>{{product.price}}$</td>
+    <!-- colone quantité -->
+    <td>{{product.quantity}}</td>
+    <!-- colone disponibilité -->
+    <td class="product-status">
+        {% if product.is_archived %}
+        <h4>Archivé</h4>
+        {% else %}
+        {% if product.is_available %}
+        <h4>Oui</h4>
+        {% else %}
+        <h4>Non</h4>
+        {% endif %}
+        {% endif %}
+    </td>
+    <!-- colonne d'archivage -->
+    <td class="product-archived">
+        {% if product.is_archived %}
+        <h4>Oui</h4>
+        {% else %}
+        <h4>Non</h4>
+        {% endif %}
+    </td>
+    <!-- colone action -->
+    <td class="col_actions">
+
+        {% if not product.is_archived %}
+            <a href="{% url 'catalog:product_detail' product.slug %}">Details</a>
+        {% endif %}
+        <a href="{% url 'management:modify_product' product.slug %}">modifier</a>
+        {% if not product.is_archived %}
+        <button
+            type="button"
+            data-slug="{{ product.slug }}"
+            data-product-name="{{ product.name }}"
+            data-has-orders="{{ product.has_order_history|yesno:'true,false' }}"
+            class="btns_delete_product"
+        >
+            Supprimer
+        </button>
+        {% endif %}
+
+    </td>
+</tr>

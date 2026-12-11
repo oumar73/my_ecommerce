@@ -1,0 +1,88 @@
+{% load static %}
+
+<!-- Charge les styles propres au formulaire de recherche. -->
+<link rel="stylesheet" href="{% static 'search/css/form_search.css' %}">
+
+<!--  -->
+<details>
+    <summary> Rechercher un produit :</summary>
+<!-- Regroupe les critères de recherche, de filtrage et de tri. -->
+    <form class="search-form" id="search-form" method="get" action="{% url 'search:products' %}" data-search-form>
+        <input type="hidden" name="staff_manager" value="{{staff_manager}}">
+
+        <!-- Affiche le titre du bloc de recherche. -->
+        <div class="search-form-heading">
+            <p class="search-form-eyebrow">Recherche</p>
+            <h2 class="search-form-title">Trouvez votre produit</h2>
+        </div>
+
+        <!-- Permet de rechercher un produit grâce à son nom. -->
+        <div class="search-form-field search-form-field-query">
+            <label class="search-form-label" for="search-query">Nom du produit</label>
+            <input class="search-form-input" id="search-query" name="q" type="search" placeholder="Rechercher un produit"
+                autocomplete="off">
+        </div>
+
+        <!-- Permet de filtrer les produits par catégorie. -->
+        <div class="search-form-field">
+            <label class="search-form-label" for="search-category">Catégorie</label>
+            <select class="search-form-select" id="search-category" name="category">
+                <option value="">Toutes les catégories</option>
+                {% for category in categories %}
+                <option value="{{ category.slug }}"{% if request.GET.category == category.slug %} selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if staff_manager %}
+        <div class="search-form-field">
+            <label class="search-form-label" for="search-archived">Produit archivé</label>
+            <select class="search-form-select" id="search-archived" name="is_archived">
+                <option value=""{% if not request.GET.is_archived %} selected{% endif %}>Tous</option>
+                <option value="yes"{% if request.GET.is_archived == 'yes' %} selected{% endif %}>Oui</option>
+                <option value="no"{% if request.GET.is_archived == 'no' %} selected{% endif %}>Non</option>
+            </select>
+        </div>
+        {% endif %}
+
+        <!-- Permet de filtrer les produits selon un intervalle de prix. -->
+        <fieldset class="search-form-price-group">
+            <legend class="search-form-label">Prix</legend>
+            <div class="search-form-price-fields">
+                <!-- Définit le prix minimum accepté. -->
+                <div class="search-form-field">
+                    <label class="search-form-sublabel" for="search-min-price">Minimum</label>
+                    <input class="search-form-input" id="search-min-price" name="min_price" type="number" min="0"
+                        step="0.01" placeholder="0,00">
+                </div>
+
+                <!-- Définit le prix maximum accepté. -->
+                <div class="search-form-field">
+                    <label class="search-form-sublabel" for="search-max-price">Maximum</label>
+                    <input class="search-form-input" id="search-max-price" name="max_price" type="number" min="0"
+                        step="0.01" placeholder="0,00">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Permet de choisir l'ordre des produits selon leur prix. -->
+        <div class="search-form-field">
+            <label class="search-form-label" for="search-sort">Trier par</label>
+            <select class="search-form-select" id="search-sort" name="sort">
+                <option value="">Produits récents</option>
+                <option value="price_asc">Prix croissant</option>
+                <option value="price_desc">Prix décroissant</option>
+            </select>
+        </div>
+
+        <!-- Prépare l'action qui sera interceptée par le futur JavaScript AJAX. -->
+        <button class="search-form-submit" type="submit">Rechercher</button>
+    </form>
+
+
+    <!-- summary -->
+    
+</details>
+

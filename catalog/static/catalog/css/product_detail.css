@@ -1,0 +1,261 @@
+/* Définit la palette et les dimensions communes de la page produit. */
+:root {
+    --product-navy: #172b55;
+    --product-blue: #1769ff;
+    --product-light-blue: #edf4ff;
+    --product-white: #ffffff;
+    --product-muted: #4f6287;
+}
+
+/* Structure la page de détail avec un espace régulier autour du contenu. */
+.product-detail {
+    padding: 72px 52px 88px;
+    background: #f5f8ff;
+}
+
+/* Aligne la galerie et les informations du produit sans dépasser la largeur lisible. */
+.product-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: clamp(36px, 6vw, 88px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Regroupe l'image principale et les vignettes sur la même largeur. */
+.product-gallery {
+    min-width: 0;
+}
+
+/* Réserve un espace blanc stable pour afficher l'image principale sans la recadrer. */
+.product-main-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 420px;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--product-white);
+    box-shadow: 0 4px 16px rgb(23 43 85 / 8%);
+}
+
+/* Affiche l'image principale en conservant ses proportions. */
+.product-main-image img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+/* Rend le parent des vignettes aussi large que l'image principale et défilable. */
+.product-thumbnails {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 4px 2px 12px;
+    overflow-x: auto;
+    scrollbar-color: var(--product-blue) #dce8fb;
+    scrollbar-width: thin;
+}
+
+/* Donne à chaque vignette une largeur stable qui empêche sa compression. */
+.product-thumbnail {
+    flex: 0 0 88px;
+    height: 88px;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--product-white);
+}
+
+/* Signale la vignette qui correspond actuellement à l'image principale. */
+.product-thumbnail.active {
+    border-color: var(--product-blue);
+}
+
+/* Affiche chaque vignette entièrement dans son cadre. */
+.product-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Centre les messages lorsqu'une image n'est pas disponible. */
+.product-no-image,
+.product-no-thumbnail {
+    color: var(--product-muted);
+    font-size: 14px;
+}
+
+/* Aligne le début des informations produit avec le haut de l'image principale. */
+.product-detail-information {
+    align-self: start;
+}
+
+/* Affiche la catégorie avec une hiérarchie discrète au-dessus du titre. */
+.product-category {
+    margin: 0 0 14px;
+    color: var(--product-blue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Donne au nom du produit une place visuelle principale. */
+.product-detail-information h1 {
+    margin: 0;
+    color: var(--product-navy);
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.08;
+}
+
+/* Met le prix en évidence sous le nom du produit. */
+.product-price {
+    margin: 22px 0 26px;
+    color: var(--product-blue);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Rend la description confortable à lire. */
+.product-description {
+    color: var(--product-muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Sépare la disponibilité des autres informations du produit. */
+.product-availability {
+    margin-top: 28px;
+    color: var(--product-muted);
+    line-height: 1.5;
+}
+
+/* Supprime les marges superflues dans le bloc de disponibilité. */
+.product-availability p {
+    margin: 0;
+}
+
+/* Signale visuellement qu'un produit est disponible. */
+.product-availability-status-available {
+    color: #16734a;
+    font-weight: 700;
+}
+
+/* Signale visuellement qu'un produit n'est pas disponible. */
+.product-availability-status-unavailable {
+    color: #b42318;
+    font-weight: 700;
+}
+
+/* Aligne le favori et l'action principale sur une même ligne. */
+.product-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+/* Crée le bouton favori visuel dans la palette du catalogue. */
+.product-favorite-button {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #cbdaf0;
+    border-radius: 8px;
+    background: var(--product-light-blue);
+    color: var(--product-blue);
+    cursor: pointer;
+    font-size: 25px;
+}
+
+/* Renforce le bouton favori au survol sans ajouter de logique. */
+.product-favorite-button:hover,
+.product-favorite-button:focus-visible {
+    border-color: var(--product-blue);
+    color: var(--product-navy);
+    outline: none;
+}
+
+/* Met en avant l'action principale de la page produit. */
+.product-cart-form {
+    margin: 0;
+}
+
+.product-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--product-blue);
+    color: var(--product-white);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+/* Indique visuellement qu'un produit indisponible ne peut pas être ajouté. */
+.product-cart-button-disabled {
+    background: #9aa9c2;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Renforce l'action principale au survol. */
+.product-cart-button:hover,
+.product-cart-button:focus-visible {
+    background: var(--product-navy);
+    outline: none;
+}
+
+/* Place le lien de retour sous les actions du produit. */
+.product-back-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: var(--product-navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Accentue le lien de retour au survol. */
+.product-back-link:hover,
+.product-back-link:focus-visible {
+    color: var(--product-blue);
+    outline: none;
+}
+
+/* Empile la page et réduit ses espacements sur les écrans étroits. */
+@media (max-width: 900px) {
+    .product-detail {
+        padding: 48px 24px 64px;
+    }
+
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .product-main-image {
+        min-height: 320px;
+    }
+}
+
+/* Adapte les actions pour que le texte reste lisible sur mobile. */
+@media (max-width: 480px) {
+    .product-detail-actions {
+        align-items: stretch;
+    }
+
+    .product-cart-button {
+        flex: 1;
+        padding: 0 14px;
+    }
+}

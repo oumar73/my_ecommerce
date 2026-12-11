@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Charge les logos officiels des reseaux sociaux, absents de Google Material Icons. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Charge la feuille de style du formulaire depuis le dossier static de l'application. -->
+    <link rel="stylesheet" href="{% static 'accounts/css/accountform.css' %}">
+    <link rel="stylesheet" href="{% static 'notification/css/notification.css' %}">
+</head>
+
+<body>
+    <!-- l'entete de la page -->
+    <header>
+        <!-- Navigation principale visible sur ordinateur. -->
+        <nav class="navbar">
+            <!-- Logo et nom de la boutique. Le chemin de l'image sera remplace par l'utilisateur. -->
+            
+            {% include 'partial/content_logo_shop.html' %}
+
+            <!-- Liens principaux de navigation. -->
+            <ul class="nav-links">
+                <li><a class="active" href="{% url 'catalog:home' %}">Home</a></li>
+                {% if request.path == '/' %}
+                    <li><a href="#products">Produits</a></li>
+                    <li><a href="#categories">Catégories</a></li>
+                    <li><a href="#">À propos</a></li>
+                {% endif %}
+                <li><a href="#contact">Contact</a></li>
+                {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'order:orders_history' %}">Mes commandes</a></li>
+                    {% if request.user.is_superuser %}
+                        <li><a href="{% url 'logout' %}" data-logout-confirm>logout({{request.user.username}})</a></li>
+                    {% else %}
+                        <li><a href="{% url 'logout' %}" data-logout-confirm>logout({{request.user.first_name}} {{request.user.last_name}})</a></li>
+                    {% endif %}
+                {% else %}
+                    <li><a href="{% url 'inscription' %}">Sign up</a></li>
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+
+            <!-- bloc des actions rapides : recherche, favoris et panier. -->
+            <div class="nav-actions">
+                <a class="action-link" href="{% url 'search:products' %}" aria-label="Recherche">
+                    <span class="action-icon">&#128269;</span>
+                </a>
+                <a class="action-link" href="#" aria-label="Favoris">
+                    <span class="action-icon">&#9825;</span>
+                    <span class="counter">3</span>
+                </a>
+                <a class="action-link" href="{% url 'cart:cart' %}" aria-label="Panier">
+                    <span class="action-icon">&#128722;</span>
+                    <span class="counter">2</span>
+                </a>
+                <!-- Bouton de bascule pour le menu de navigation sur les petits écrans -->
+                <button style="display: none;" class="btn-navbar-toggle">|||</button>
+            </div>
+            
+        </nav>
+    </header>
+    <!-- Espace pour éviter que le contenu ne soit caché par la barre de navigation fixe -->
+    <div style="margin-top: 92px;"></div>
+
+    <!-- Affiche les messages temporaires transmis après une action du site. -->
+    {% if messages %}
+    <div class="site-messages" aria-live="polite">
+        {% for message in messages %}
+        <p class="site-message site-message-{{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <!-- contenu changeant de la page  -->
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+
+    <!-- pied de la page -->
+    <footer id="contact">
+        <!-- Contenu principal du footer de la boutique. -->
+        {% include 'partial/content_footer.html' %}
+
+    </footer>
+
+    {% include 'partial/logout_confirmation.html' %}
+    {% include 'notification/toast_container.html' %}
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/logout_confirmation.js' %}"></script>
+    <script src="{% static 'notification/js/notification.js' %}"></script>
+    {% block script_js %}
+
+    {% endblock %}
+</body>
+
+</html>

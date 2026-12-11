@@ -1,0 +1,50 @@
+{% extends 'management/management.html' %}
+{% load static %}
+
+{% block link_css_management %}
+    <link rel="stylesheet" href="{% static 'management/css/category_form.css' %}">
+{% endblock %}
+
+{% block header_management %}
+    <h1>
+        {% if category %}
+            Modifier la
+        {% else %}
+            Ajouter une
+        {% endif %}
+        catégorie
+    </h1>
+    <p>
+        {% if category %}
+            Modifiez le nom de cette catégorie.
+        {% else %}
+            Créez une catégorie pour organiser votre catalogue.
+        {% endif %}
+    </p>
+{% endblock %}
+
+{% block content_management %}
+    <form
+        class="category-form"
+        action="{% if category %}{% url 'management:modify_category' category.slug %}{% else %}{% url 'management:add_category' %}{% endif %}"
+        method="post"
+    >
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="category-form-field">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {% for error in form.name.errors %}
+                <p class="category-form-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="category-form-actions">
+            <button type="submit">
+                {% if category %}Enregistrer les modifications{% else %}Ajouter la catégorie{% endif %}
+            </button>
+            <a href="{% url 'management:management_category_list' %}">Annuler</a>
+        </div>
+    </form>
+{% endblock %}

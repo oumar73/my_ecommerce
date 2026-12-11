@@ -1,0 +1,274 @@
+/* Définit la mise en page générale de la page panier. */
+.cart-page {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 3rem auto;
+    /* border: 1px solid red; */
+    min-height: 60vh;
+}
+
+/* Aligne le titre et le compteur du panier. */
+.cart-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 2rem;
+    /* border:1px solid red; */
+}
+
+/* Place le titre du panier et son compteur sur la même ligne. */
+.cart-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    white-space: nowrap;
+    /* border:1px solid red; */
+}
+
+.cart-page-heading h1 {
+    margin: 0;
+    color: #202124;
+    font-size: 1.8rem;
+    line-height: 1.15;
+}
+
+.cart-page-heading p {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.8rem;
+    padding: 0 0.7rem;
+    border: 1px solid #cfe1d5;
+    border-radius: 5px;
+    background: #eef6f0;
+    color: #315e3d;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.cart-total {
+    margin: 0;
+    color: #687076;
+}
+
+/* Regroupe le total et l'accès à la commande dans l'en-tête du panier. */
+.cart-page-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cart-total strong {
+    color: #202124;
+}
+
+/* Met en évidence le lien vers la commande sans le confondre avec une action par produit. */
+.cart-checkout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    background: #27323a;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.cart-checkout-button:hover,
+.cart-checkout-button:focus-visible {
+    background: #46555f;
+}
+
+/* Empile les cartes des produits du panier. */
+.cart-items {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Présente un produit et ses contrôles dans une carte stable. */
+.cart-item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #d9dee2;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+/* Réserve une zone fixe pour l'image du produit. */
+.cart-item-image {
+    display: grid;
+    place-items: center;
+    width: 120px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f1f3f4;
+    color: #687076;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Regroupe le nom, le prix unitaire et le sous-total. */
+.cart-item-information h2,
+.cart-item-information p {
+    margin: 0;
+}
+
+.cart-item-information h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.cart-item-unit-price {
+    color: #687076;
+}
+
+.cart-item-subtotal {
+    margin-top: 0.35rem !important;
+    font-weight: 700;
+}
+
+/* Présente le lien vers la page détail du produit. */
+.cart-item-details {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #c5cdd2;
+    border-radius: 6px;
+    color: #27323a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cart-item-details:hover,
+.cart-item-details:focus-visible {
+    border-color: #27323a;
+    background: #27323a;
+    color: #ffffff;
+}
+
+/* Aligne les contrôles de quantité dans une zone stable. */
+.cart-item-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 8.5rem;
+}
+
+/* Donne aux boutons plus et moins une forme claire et facilement cliquable. */
+.cart-item-controls button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #c5cdd2;
+    border-radius: 6px;
+    background: #f7f9fa;
+    color: #27323a;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cart-item-controls button:hover,
+.cart-item-controls button:focus-visible {
+    border-color: #27323a;
+    background: #27323a;
+    color: #ffffff;
+}
+
+.cart-item-controls button:active {
+    transform: translateY(1px);
+}
+
+/* Affiche la quantité au centre entre les deux boutons. */
+.cart-item-quantity {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.25rem;
+    padding: 0 0.35rem;
+    border: 1px solid #d9dee2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* Met en évidence l'action de suppression. */
+.cart-item-remove {
+    min-height: 2.25rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #e3b4b0;
+    border-radius: 6px;
+    background: #fff8f7;
+    color: #b42318;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cart-item-remove:hover,
+.cart-item-remove:focus-visible {
+    border-color: #b42318;
+    background: #b42318;
+    color: #ffffff;
+}
+
+.cart-item-remove:active {
+    transform: translateY(1px);
+}
+
+/* Présente l'état vide du panier. */
+.cart-empty {
+    padding: 3rem 1rem;
+    border: 1px dashed #b8c0c5;
+    color: #687076;
+    text-align: center;
+}
+
+/* Adapte les cartes sur les petits écrans. */
+@media (max-width: 760px) {
+
+    .cart-page-header,
+    .cart-page-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cart-page-actions {
+        gap: 0.75rem;
+    }
+
+    .cart-item {
+        grid-template-columns: 88px minmax(0, 1fr);
+    }
+
+    .cart-item-image {
+        width: 88px;
+    }
+
+    .cart-item-controls,
+    .cart-item-remove {
+        grid-column: 2;
+    }
+
+    .cart-item-remove {
+        justify-self: start;
+    }
+}

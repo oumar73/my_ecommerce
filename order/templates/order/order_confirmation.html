@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'order/css/order.css' %}">
+
+<div class="order-page">
+    <div class="order-card order-panel">
+        <div class="order-header">
+            <h1>Commande enregistrée</h1>
+            <p>Merci {{ order.first_name }} {{ order.last_name }}. Votre commande a bien été enregistrée.</p>
+        </div>
+
+        <div class="order-meta">
+            <div class="order-meta-item">
+                <strong>Date de commande</strong>
+                <span>{{ order.created_at|date:'d/m/Y H:i' }}</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Statut</strong>
+                <span class="order-tag">{{ order.get_status_display }}</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Total</strong>
+                <span>{{ order_total }} $</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Articles</strong>
+                <span>{{ order.items.count }} article{{ order.items.count|pluralize }}</span>
+            </div>
+        </div>
+
+        <h2>Résumé de la commande</h2>
+        <div class="order-items">
+            {% for item in order_items %}
+            <div class="order-item-row">
+                <div>
+                    <strong>{{ item.product_name }}</strong>
+                    <div class="order-item-details">Quantité : {{ item.quantity }}</div>
+                </div>
+                <div class="order-item-price">{{ item.subtotal }} $</div>
+            </div>
+            {% empty %}
+            <p>Aucun article dans cette commande.</p>
+            {% endfor %}
+        </div>
+
+        <div class="order-total-amount">
+            <span>Total</span>
+            <span>{{ order_total }} $</span>
+        </div>
+
+        <div class="order-actions">
+            <a class="order-primary-button" href="{% url 'order:orders_history' %}">Voir mes commandes</a>
+            <a class="order-secondary-button" href="{% url 'catalog:home' %}">Retour à l'accueil</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

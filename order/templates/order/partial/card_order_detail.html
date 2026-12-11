@@ -1,0 +1,73 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'order/css/order.css' %}">
+<link rel="stylesheet" href="{% static 'order/css/card_order_detail.css' %}">
+<div class="order-page">
+    <div class="order-card order-panel">
+        <div class="order-header">
+            <h1>Détail de la commande</h1>
+        </div>
+
+        <div class="order-meta">
+            <div class="order-meta-item">
+                <strong>Date de commande</strong>
+                <span>{{ order.created_at|date:'d/m/Y H:i' }}</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Statut</strong>
+                <span class="order-tag">{{ order.get_status_display }}</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Total de la commande</strong>
+                <span>{{ order_total }} $</span>
+            </div>
+            <div class="order-meta-item">
+                <strong>Articles</strong>
+                <span>{{ order.items.count }} article{{ order.items.count|pluralize }}</span>
+            </div>
+        </div>
+
+        <h2>Produits</h2>
+        <div class="order-items">
+            {% for item in order_items %}
+            <div class="order-item-row">
+                <div>
+                    <strong>{{ item.product_name }}</strong>
+                    <div class="order-item-details">Quantité : {{ item.quantity }} × {{ item.unit_price }} $</div>
+                </div>
+                <div class="order-item-price">{{ item.subtotal }} $</div>
+            </div>
+            {% empty %}
+            <p>Aucun article dans cette commande.</p>
+            {% endfor %}
+        </div>
+
+        <div class="order-total-amount">
+            <span>Montant total</span>
+            <span>{{ order_total }} $</span>
+        </div>
+
+        <div class="order-address">
+            <p><strong>Client :</strong> {{ order.first_name }} {{ order.last_name }}</p>
+            <p><strong>Email :</strong> {{ order.email }}</p>
+            <p><strong>Téléphone :</strong> {{ order.phone }}</p>
+            <p><strong>Adresse :</strong> {{ order.address }}, {{ order.quartier }}, {{ order.city }}</p>
+        </div>
+
+        {% if request.user.is_superuser %}
+            <details class="order-status-editor" {% if form.errors %}open{% endif %}>
+                <summary>Modifier le status de la commende</summary>
+                <form class="order-status-form" action="{% if from_management_page_detail %}{% url 'management:management_modify_status_order' order.id %}{% else %}{% url 'order:modify_status_order' order.id %}{% endif %}" method="post">
+                    {% csrf_token %}
+                    {{form}}
+                    <input type="submit" value="Enregistrer">
+                </form>
+            </details>
+            
+        {% endif %}
+        <div class="order-actions">
+            <a class="order-primary-button" href="javascript:history.back()">Retour</a>
+            
+        </div>
+        
+    </div>
+</div>

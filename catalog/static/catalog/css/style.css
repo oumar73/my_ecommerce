@@ -1,0 +1,506 @@
+/* Définit les couleurs utilisées par la section hero du catalogue. */
+:root {
+    --catalog-navy: #172b55;
+    --catalog-blue: #1769ff;
+    --catalog-light-blue: #edf4ff;
+    --catalog-white: #ffffff;
+}
+
+/* Maintient la hero sur le ratio de l'image pour éviter tout recadrage. */
+.catalog-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    background: var(--catalog-light-blue);
+}
+
+/* Affiche l'image entière en conservant ses proportions originales. */
+.catalog-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Place le contenu par-dessus la zone claire située à gauche de l'image. */
+.catalog-hero-content {
+    position: absolute;
+    top: 50%;
+    left: clamp(24px, 7vw, 96px);
+    width: min(38%, 460px);
+    transform: translateY(-50%);
+}
+
+/* Signale le thème de la hero avec une courte introduction colorée. */
+.catalog-hero-eyebrow {
+    margin: 0 0 18px;
+    color: var(--catalog-blue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Donne au titre une taille forte tout en conservant la palette du site. */
+.catalog-hero h1 {
+    margin: 0;
+    color: var(--catalog-navy);
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.04;
+}
+
+/* Présente la description sous le titre principal. */
+.catalog-hero-description {
+    max-width: 460px;
+    margin: 26px 0 32px;
+    color: #4f6287;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Aligne les deux liens d'accès de la hero et autorise leur retour à la ligne. */
+.catalog-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Crée un bouton stable et contrasté pour l'action principale. */
+.catalog-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+    background: var(--catalog-blue);
+    color: var(--catalog-white);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease;
+    border-radius: 10px;
+}
+
+/* Différencie visuellement le lien secondaire de l'action principale. */
+.catalog-hero-button-secondary {
+    border: 1px solid var(--catalog-blue);
+    background: transparent;
+    color: var(--catalog-blue);
+}
+
+/* Rend l'action plus visible lorsque le visiteur la survole. */
+.catalog-hero-button:hover {
+    background: var(--catalog-navy);
+    transform: translateY(-2px);
+}
+
+/* Conserve un contraste lisible pour le lien secondaire au survol. */
+.catalog-hero-button-secondary:hover {
+    border-color: var(--catalog-navy);
+    color: var(--catalog-white);
+}
+
+/* Espace la section des catégories sous la hero sans créer de cartes avec images. */
+.catalog-categories {
+    width: 100%;
+    padding: 60px 52px 20px;
+    background: #f5f8ff;
+}
+
+/* Affiche le petit libellé bleu au-dessus du titre principal. */
+.catalog-categories-label {
+    max-width: 1280px;
+    margin: 0 auto 14px;
+    color: var(--catalog-blue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Ajoute le petit trait bleu visible sous le libellé de la section. */
+.catalog-categories-label::after {
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: var(--catalog-blue);
+    content: "";
+}
+
+/* Donne au titre une hiérarchie forte comme dans l'image d'inspiration. */
+.catalog-categories h2 {
+    max-width: 1280px;
+    margin: 0 auto 12px;
+    color: var(--catalog-navy);
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.1;
+}
+
+/* Explique brièvement le rôle de la section avant la liste horizontale. */
+.catalog-categories-description {
+    max-width: 1280px;
+    margin: 0 auto 42px;
+    color: #4f6287;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Crée une liste horizontale sans retour à la ligne. */
+.catalog-categories-scroll {
+    display: flex;
+    /* gap: clamp(28px, 4vw, 64px); */
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 0 18px;
+    overflow-x: auto;
+    scrollbar-color: var(--catalog-blue) #e2edff;
+    scrollbar-width: thin;
+}
+
+/* Rend la barre de défilement visible et discrète dans les navigateurs WebKit. */
+.catalog-categories-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+/* Utilise le bleu vif pour indiquer la position dans la liste. */
+.catalog-categories-scroll::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: var(--catalog-blue);
+}
+
+/* Garde chaque catégorie sur une seule ligne et entièrement cliquable. */
+.catalog-category-link {
+    flex: 0 0 auto;
+    padding: 14px 30px;
+    border: 1px solid #d8e4f4;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--catalog-navy);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+/* Renforce l'indication visuelle lorsqu'une catégorie est survolée ou sélectionnée au clavier. */
+.catalog-category-link:hover,
+.catalog-category-link:focus-visible {
+    border: 1px solid var(--catalog-blue);
+    background: #eaf2ff;
+    color: var(--catalog-blue);
+    outline: none;
+    box-shadow: 0 3px 8px rgb(23 105 255 / 15%);
+}
+
+/* Gère proprement l'absence de catégories dans la liste. */
+.catalog-categories-empty {
+    margin: 0;
+    color: #4f6287;
+}
+
+/* Sépare visuellement la section produits de la section catégories. */
+.catalog-products {
+    padding: 60px 52px 60px;
+    background: #f5f8ff;
+}
+
+/* Place le titre à gauche et le lien du catalogue complet à droite. */
+.catalog-products-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto 38px;
+}
+
+/* Affiche le petit libellé bleu au-dessus du titre des produits. */
+.catalog-products-label {
+    margin: 0 0 14px;
+    color: var(--catalog-blue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Ajoute un trait bleu sous le libellé de la section produits. */
+.catalog-products-label::after {
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: var(--catalog-blue);
+    content: "";
+}
+
+/* Donne au titre des produits la même hiérarchie que celui des catégories. */
+.catalog-products h2 {
+    margin: 0 0 12px;
+    color: var(--catalog-navy);
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.1;
+}
+
+/* Présente une courte explication sous le titre de la section. */
+.catalog-products-description {
+    max-width: 620px;
+    margin: 0;
+    color: #4f6287;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Place le lien vers le catalogue complet dans l'en-tête de la section. */
+.catalog-products-link {
+    flex: 0 0 auto;
+    color: var(--catalog-blue);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Renforce le lien du catalogue complet au survol. */
+.catalog-products-link:hover,
+.catalog-products-link:focus-visible {
+    color: var(--catalog-navy);
+    outline: none;
+}
+
+/* Affiche les cartes produits sur quatre colonnes comme dans la référence. */
+.catalog-products-grid {
+    display:flex;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Crée une carte blanche avec une hauteur homogène pour chaque produit. */
+.catalog-product-card {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    padding: 14px 18px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--catalog-white);
+    box-shadow: 0 3px 0 rgb(23 43 85 / 10%);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    
+}
+
+/* Donne une élévation légère à la carte lorsque le visiteur la survole. */
+.catalog-product-card:hover {
+    border-color: #c8d9f2;
+    box-shadow: 0 12px 24px rgb(23 43 85 / 14%);
+    transform: translateY(-4px);
+}
+
+/* Maintient l'image et le favori dans le même repère de positionnement. */
+.catalog-product-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 210px;
+    margin-bottom: 18px;
+    background: var(--catalog-white);
+    /* border: 1px solid red; */
+}
+
+/* Affiche la première image sans la recadrer ni la déformer. */
+.catalog-product-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* object-fit: contain; */
+    border-radius: 5px;
+}
+
+/* Positionne le favori en haut à droite du bloc image. */
+.catalog-product-favorite {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--catalog-blue);
+    cursor: pointer;
+    font-size: 2.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* line-height: 1; */
+    /* border: 1px solid red; */
+}
+
+/* Rend le favori identifiable au survol sans lui attribuer de logique métier. */
+.catalog-product-favorite:hover,
+.catalog-product-favorite:focus-visible {
+    color: var(--catalog-navy);
+    outline: none;
+}
+
+/* Gère le cas d'un produit qui ne possède pas encore d'image. */
+.catalog-product-no-image {
+    color: #4f6287;
+    font-size: 14px;
+}
+
+/* Réserve une hauteur identique aux noms de produits sur plusieurs lignes. */
+.catalog-product-information h3 {
+    /* min-height: 52px; */
+    margin: 0 0 8px;
+    color: var(--catalog-navy);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* Met le prix en évidence sous le nom du produit. */
+.catalog-product-information p {
+    margin: 0 0 18px;
+    color: var(--catalog-navy);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Empile les actions et les garde alignées en bas de chaque carte. */
+.catalog-product-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+}
+
+/* Permet au formulaire d'occuper toute la largeur de l'action catalogue. */
+.catalog-cart-form {
+    margin: 0;
+}
+
+/* Définit une base commune pour les boutons de produit. */
+.catalog-cart-button,
+.catalog-details-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Met en avant l'action d'ajout au panier. */
+.catalog-cart-button {
+    width: 100%;
+    border: 0;
+    background: var(--catalog-blue);
+    color: var(--catalog-white);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Donne à l'accès aux détails un style secondaire. */
+.catalog-details-button {
+    border: 1px solid #8da0be;
+    color: var(--catalog-navy);
+}
+
+/* Harmonise le survol des actions de la carte. */
+.catalog-cart-button:hover,
+.catalog-details-button:hover {
+    border-color: var(--catalog-navy);
+    background: var(--catalog-navy);
+    color: var(--catalog-white);
+}
+
+/* Gère proprement l'absence de produits dans la grille. */
+.catalog-products-empty {
+    margin: 0;
+    color: #4f6287;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Place le texte sous l'image sur les petits écrans sans couper la photo. */
+@media (max-width: 760px) {
+    .catalog-hero {
+        overflow: visible;
+    }
+
+    /* Réinitialise le positionnement superposé pour garder le texte lisible. */
+    .catalog-hero-content {
+        position: static;
+        width: auto;
+        padding: 36px 24px 48px;
+        background: var(--catalog-light-blue);
+        transform: none;
+    }
+
+    /* Réduit le titre pour préserver son confort de lecture sur mobile. */
+    .catalog-hero h1 {
+        font-size: clamp(40px, 12vw, 58px);
+    }
+
+    /* Réduit les marges latérales tout en gardant le défilement horizontal. */
+    .catalog-categories {
+        padding: 52px 24px 44px;
+    }
+
+    /* Réduit l'espace avant la liste sur les écrans étroits. */
+    .catalog-categories-description {
+        margin-bottom: 28px;
+    }
+
+    /* Empile l'en-tête sur mobile pour conserver le lien visible et lisible. */
+    .catalog-products-heading {
+        display: block;
+        margin-bottom: 28px;
+    }
+
+    /* Sépare le lien du titre sur les petits écrans. */
+    .catalog-products-link {
+        display: inline-block;
+        margin-top: 22px;
+    }
+
+
+    /* Réduit les marges de la section produits sur mobile. */
+    .catalog-products {
+        padding: 52px 24px 56px;
+    }
+
+    /* Réduit légèrement les éléments internes des cartes sur mobile. */
+    .catalog-product-card {
+        padding: 10px 12px 14px;
+        
+    }
+
+    /* Adapte la hauteur du bloc image aux cartes mobiles. */
+    .catalog-product-visual {
+        height: 150px;
+    }
+}
+@media (max-width: 800px) {
+    .catalog-product-card {
+        margin:auto;
+    }
+}

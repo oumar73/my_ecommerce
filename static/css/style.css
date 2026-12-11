@@ -1,0 +1,451 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* Inclut les bordures et les espacements dans la taille totale des elements. */
+* {
+    box-sizing: border-box;
+}
+
+/* Definit les styles generaux de la page. */
+body {
+    margin: 0;
+    color: #172b55;
+    font-family: Arial, sans-serif;
+}
+
+/* Affiche les messages temporaires dans le conteneur principal du site. */
+.site-messages {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 1rem auto 0;
+    /* margin-top:92px; */
+}
+
+.site-message {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid #1769ff;
+    border-radius: 4px;
+    background: #eef4ff;
+    color: #172b55;
+
+}
+
+.logout-confirm-overlay {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(23 43 85 / 48%);
+}
+
+.logout-confirm-overlay[hidden] {
+    display: none;
+}
+
+.logout-confirm-dialog {
+    width: min(440px, 100%);
+    padding: 24px;
+    border: 1px solid #d8e4f4;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgb(23 43 85 / 20%);
+}
+
+.logout-confirm-dialog h2 {
+    margin: 0 0 12px;
+    color: #172b55;
+    font-size: 1.25rem;
+}
+
+.logout-confirm-dialog p {
+    margin: 0 0 16px;
+    color: #172b55;
+    line-height: 1.5;
+}
+
+.logout-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logout-confirm-actions button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #d8e4f4;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-confirm-actions .logout-confirm-yes {
+    border-color: #b42318;
+    background: #b42318;
+    color: #ffffff;
+}
+
+.logout-confirm-actions .logout-confirm-no {
+    background: #ffffff;
+    color: #172b55;
+}
+
+.logout-confirm-actions button:focus-visible {
+    outline: 3px solid rgb(23 105 255 / 35%);
+    outline-offset: 3px;
+}
+
+/* Aligne horizontalement tous les elements de la barre de navigation. */
+.navbar {
+    display: flex;
+    align-items: center;
+    height: 92px;
+    padding: 0 52px;
+    border-bottom: 1px solid #edf1f7;
+    background: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* Organise le logo et le nom de la boutique sur une seule ligne. */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172b55;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Reserve une taille stable pour l'image du logo. */
+.brand img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* Colore la seconde partie du nom de la boutique. */
+.brand-name {
+    color: #1769ff;
+}
+
+/* Affiche les liens de navigation au centre de la barre. */
+.nav-links {
+    display: flex;
+    gap: 38px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+/* Definit l'apparence et la zone cliquable de chaque lien. */
+.nav-links a {
+    position: relative;
+    display: block;
+    padding: 36px 0 33px;
+    color: #263a63;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Change la couleur d'un lien au survol et du lien actif. */
+.nav-links a:hover,
+.nav-links a.active {
+    color: #1769ff;
+}
+
+/* Ajoute le trait bleu sous le lien actif. */
+.nav-links a.active::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: #1769ff;
+    content: "";
+}
+
+/* Aligne les actions favoris et panier a droite. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Positionne chaque icone avec son compteur. */
+.action-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #1769ff;
+    text-decoration: none;
+}
+
+/* Definit la taille des symboles favoris et panier. */
+.action-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+/* Affiche le nombre d'articles dans un badge bleu rond. */
+.counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: -5px;
+    align-self: flex-start;
+    border-radius: 50%;
+    background: #1769ff;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Organise le contenu du footer en plusieurs colonnes. */
+footer {
+    margin-top: 80px;
+    background: #172b55;
+    color: #ffffff;
+}
+
+/* Aligne les informations principales du footer sur une largeur lisible. */
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 52px 44px;
+}
+
+/* Definit le style du nom de la boutique dans le footer. */
+.footer-logo {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Met en valeur la seconde partie du nom de la boutique. */
+.footer-logo span {
+    color: #69a0ff;
+}
+
+/* Style le texte descriptif sous le logo. */
+.footer-brand p {
+    max-width: 220px;
+    color: #c7d3ed;
+    line-height: 1.6;
+}
+
+/* Regroupe les titres des differentes colonnes du footer. */
+.footer-links h2,
+.footer-contact h2,
+.footer-socials h2 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* Affiche les liens textuels du footer les uns sous les autres. */
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Definit la couleur des liens de navigation et de contact. */
+.footer-links a,
+.footer-contact a {
+    color: #c7d3ed;
+    text-decoration: none;
+}
+
+/* Ajoute un changement visuel au survol des liens textuels. */
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #ffffff;
+}
+
+/* Aligne les logos des reseaux sociaux horizontalement. */
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+/* Cree une zone cliquable stable pour chaque logo social. */
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #6680b4;
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Change la couleur du logo social lorsque la souris passe dessus. */
+.social-links a:hover {
+    border-color: #69a0ff;
+    background: #69a0ff;
+}
+
+/* Separe la mention legale du contenu principal du footer. */
+.footer-bottom {
+    border-top: 1px solid #304875;
+    padding: 18px 52px;
+    text-align: center;
+}
+
+/* Retire la marge par defaut de la mention legale. */
+.footer-bottom p {
+    margin: 0;
+    color: #c7d3ed;
+    font-size: 13px;
+}
+
+@media (max-width:1250px) and (min-width:801px) {
+    .nav-links {
+        gap: 10px;
+    }
+}
+
+
+@media (max-width:800px) {
+    .navbar {
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        /* border: 1px solid red; */
+        position: absolute;
+        top: 92px;
+        right: 0;
+        width: 90%;
+        z-index: 1000;
+        background: #ffffff;
+        padding: 20px 30px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(100%);
+        transition:
+            transform 250ms ease,
+            opacity 250ms ease,
+            visibility 0s linear 250ms;
+    }
+
+    .nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
+        transition-delay: 0s;
+    }
+
+    .btn-navbar-toggle {
+        min-width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 4px;
+        background: #1769ff;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 160ms ease, box-shadow 160ms ease;
+        transform: rotate(90deg);
+    }
+
+    .btn-navbar-toggle:hover {
+        background: #1458d4;
+        box-shadow: 0 3px 10px rgba(23, 43, 85, 0.2);
+    }
+
+    .btn-navbar-toggle:focus-visible {
+        outline: 3px solid #69a0ff;
+        outline-offset: 3px;
+    }
+
+    .nav-links a {
+        border-radius: 3px;
+        padding: 12px 14px;
+        transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+        background: #eef4ff;
+        color: #1769ff;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 24px;
+        padding: 44px 24px 36px;
+    }
+
+    .footer-bottom {
+        padding: 16px 20px;
+    }
+}
+@media (max-width:560px) {
+    .navbar{
+        padding: 0;
+    }
+    .nav-actions{
+        /* border: 1px solid red; */
+        gap: 5px;
+        a{
+
+            .action-icon{
+                font-size: 1.4rem;
+            }
+            .counter{
+                font-size: 10px;
+                height:15px ;
+                width: 10px;
+            }
+        }
+        button{
+            height: 30px !important;
+            width: 30px !important;
+            
+        }
+    }
+    
+}
+
+@media (max-width:520px) {
+    .footer-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 36px 20px 32px;
+    }
+
+    .footer-brand p {
+        max-width: 32rem;
+    }
+
+    .footer-contact a {
+        overflow-wrap: anywhere;
+    }
+}

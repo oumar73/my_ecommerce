@@ -1,0 +1,15 @@
+{% extends 'management/management.html' %}
+{% load static %}
+
+
+{% block header_management %}
+    <h1>Commendes</h1>
+    <p>gérez vos commendes</p>
+{% endblock %}
+
+{% block content_management %}
+
+    
+    {% include 'order/partial/card_order_history.html' %}
+        
+{% endblock %}

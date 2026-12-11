@@ -1,0 +1,19 @@
+<div class="logout-confirm-overlay" data-logout-dialog hidden>
+    <section
+        class="logout-confirm-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logout-confirm-title"
+        aria-describedby="logout-confirm-description"
+    >
+        <h2 id="logout-confirm-title">Confirmer la déconnexion</h2>
+        <p id="logout-confirm-description">Voulez-vous vraiment vous déconnecter ?</p>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <div class="logout-confirm-actions">
+                <button class="logout-confirm-yes" type="submit">Oui, me déconnecter</button>
+                <button class="logout-confirm-no" type="button" data-logout-cancel>Non</button>
+            </div>
+        </form>
+    </section>
+</div>

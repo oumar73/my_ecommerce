@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+<!-- Informe l'utilisateur que l'email de verification a ete envoye. -->
+{% load static %}
+
+{% block content %}
+<!-- Charge la feuille de style dediee a la verification email. -->
+<link rel="stylesheet" href="{% static 'accounts/css/emailverification.css' %}">
+
+<!-- Conteneur de la confirmation d'envoi. -->
+<section class="email-verification-page">
+    <!-- Carte qui presente les instructions a l'utilisateur. -->
+    <div class="email-verification-card">
+        <!-- Message indiquant que l'email a ete envoye. -->
+        <h1>Email de vérification envoyé</h1>
+        <p>Un email de vérification a été envoyé à votre adresse.</p>
+        <p>Consultez votre boîte de réception puis cliquez sur le lien reçu pour activer votre compte.</p>
+    </div>
+</section>
+{% endblock %}

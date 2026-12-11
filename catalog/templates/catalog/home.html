@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Charge les styles dédiés à la page d'accueil du catalogue. -->
+<link rel="stylesheet" href="{% static 'catalog/css/style.css' %}">
+
+<!-- Présente la boutique sur l'image panoramique complète de la hero. -->
+<section class="catalog-hero" aria-labelledby="catalog-hero-title">
+    <!-- Affiche l'image sans recadrage pour conserver tous les produits visibles. -->
+    <img class="catalog-hero-image" src="{% static 'catalog/image/hero.jpeg' %}"
+        alt="T-shirt, képi, casque Bluetooth et chargeur de téléphone">
+
+    <!-- Place le contenu dans l'espace clair prévu à gauche de l'image. -->
+    <div class="catalog-hero-content">
+        <!-- Introduit brièvement l'univers de la boutique. -->
+        <p class="catalog-hero-eyebrow">La sélection du moment</p>
+
+        <!-- Met en avant la promesse principale de la boutique. -->
+        <h1 id="catalog-hero-title">Des essentiels pour votre quotidien.</h1>
+
+        <!-- Explique rapidement ce que le visiteur peut découvrir. -->
+        <p class="catalog-hero-description">
+            Découvrez nos vêtements, accessoires et produits technologiques.
+        </p>
+
+        <!-- Regroupe les deux accès principaux de la page d'accueil. -->
+        <div class="catalog-hero-actions">
+            <!-- Dirige le visiteur vers la future section des catégories. -->
+            <a class="catalog-hero-button" href="#categories">Voir les catégories</a>
+
+            <!-- Dirige le visiteur vers la future section des produits. -->
+            <a class="catalog-hero-button catalog-hero-button-secondary" href="#products">Voir les produits</a>
+        </div>
+    </div>
+</section>
+
+<!-- Présente les catégories dans une section horizontale inspirée de la maquette. -->
+<section class="catalog-categories" id="categories" aria-labelledby="catalog-categories-title">
+    <!-- Introduit clairement la section dédiée aux catégories. -->
+    <p class="catalog-categories-label">Catégories</p>
+
+    <!-- Donne un titre principal et une courte explication au visiteur. -->
+    <h2 id="catalog-categories-title">Nos catégories</h2>
+    <p class="catalog-categories-description">
+        Parcourez nos différentes catégories et trouvez ce qu'il vous faut.
+    </p>
+
+    <!-- Permet de parcourir horizontalement toutes les catégories disponibles. -->
+    <div class="catalog-categories-scroll" aria-label="Liste des catégories">
+        {% for category in categories %}
+        <!-- Affiche le nom de la catégorie comme lien sélectionnable. -->
+        <a class="catalog-category-link"
+            href="{% url 'catalog:all_products_view' %}?category={{ category.slug }}"
+            aria-label="Voir la catégorie {{ category.name }}">
+            {{ category.name }}
+        </a>
+        {% empty %}
+        <!-- Informe le visiteur lorsqu'aucune catégorie n'est disponible. -->
+        <p class="catalog-categories-empty">Aucune catégorie disponible.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Présente une sélection des produits récents avec un accès vers le catalogue complet. -->
+<section class="catalog-products" id="products" aria-labelledby="catalog-products-title">
+    <!-- Aligne le titre de la section et le lien vers tous les produits. -->
+    <div class="catalog-products-heading">
+        <div>
+            <!-- Introduit la section des produits avec le même style éditorial que les catégories. -->
+            <p class="catalog-products-label">Produits</p>
+            <h2 id="catalog-products-title">Nos produits</h2>
+            <p class="catalog-products-description">
+                Parcourez nos différents produits et trouvez ce qu'il vous faut.
+            </p>
+        </div>
+
+        <!-- Prépare l'accès au futur catalogue complet. -->
+        <a class="catalog-products-link" href="{% url 'catalog:all_products_view' %}">Voir tous les produits <span
+                aria-hidden="true">→</span></a>
+    </div>
+
+    <!-- Organise les produits dans une grille de cartes régulières. -->
+    <div class="catalog-products-grid">
+        {% for product in products %}
+        <!-- Regroupe les informations et les actions d'un produit. -->
+        {% include 'catalog/partial/card_product.html' %}
+        {% empty %}
+        <!-- Informe le visiteur lorsqu'aucun produit n'est disponible. -->
+        <p class="catalog-products-empty">Aucun produit disponible.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+
+
+
+
+{% endblock %}
+
+{% block script_js %}
+<!-- Charge le JavaScript qui envoie les ajouts au panier en POST. -->
+<script src="{% static 'cart/js/add_to_card.js' %}"></script>
+{% endblock %}

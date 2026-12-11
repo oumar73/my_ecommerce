@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'cart/css/panier.css' %}">
+
+<!-- Présente le contenu actuel du panier. -->
+<section class="cart-page" aria-labelledby="cart-title">
+    <div class="cart-page-header">
+        <div class="cart-page-heading">
+            <!-- Affiche le titre et le nombre de produits différents. -->
+            <h1 id="cart-title">Mon panier </h1>
+            <p data-cart-item-count>{{ cart_item_count }} produit{{ cart_item_count|pluralize }}</p>
+        </div>
+        <div class="cart-page-actions">
+            <!-- Affiche la valeur totale calculée à partir des sous-totaux des produits. -->
+            <p class="cart-total">Valeur du panier : <strong><span data-cart-total>0.00</span> $</strong></p>
+            {% if cart_lines %}
+            <!-- Dirige vers la page de commande existante. -->
+            <a class="cart-checkout-button" href="{% url 'order:order' %}">Commander</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if cart_lines %}
+    <!-- Organise les articles du panier. -->
+    <div class="cart-items" aria-label="Articles du panier">
+        {% for cart_line in cart_lines %}
+        <!-- Affiche les informations et les actions d'un article. -->
+        <article class="cart-item">
+            <div class="cart-item-image">
+                <!-- {% with image=cart_line.item.product.images.first %} -->
+                {% if cart_line.item.product.image %}
+                <img src="{{ cart_line.item.product.image.url  }}" alt="{{ cart_line.item.product.name }}">
+                {% else %}
+                <span>Aucune image</span>
+                {% endif %}
+                <!-- {% endwith %} -->
+            </div>
+
+            <div class="cart-item-information">
+                <h2>{{ cart_line.item.product.name }}</h2>
+                <p class="cart-item-unit-price">Prix unitaire : {{ cart_line.item.product.price }} $</p>
+                <p class="cart-item-subtotal">Sous-total : <span class="cart-item-subtotal-value">{{ cart_line.subtotal }}</span> $</p>
+                <!-- Dirige vers la page détail du produit sélectionné. -->
+                <a class="cart-item-details" href="{% url 'catalog:product_detail' cart_line.item.product.slug %}">
+                    Voir les détails
+                </a>
+            </div>
+
+            <!-- Présente les contrôles de quantité avant leur fonctionnalité. -->
+            <div class="cart-item-controls">
+                <!-- Envoie la diminution avec POST sans supprimer l'article à zéro. -->
+                <form class="cart-decrease-form" method="post"
+                    action="{% url 'cart:decrease_item' cart_line.item.product.slug %}">
+                    {% csrf_token %}
+                    <button type="submit" aria-label="Diminuer la quantité">-</button>
+                </form>
+                <span class="cart-item-quantity">{{ cart_line.item.quantity }}</span>
+                <!-- Envoie l'augmentation avec POST sans désactiver le bouton dans le template. -->
+                <form class="cart-increase-form" method="post"
+                    action="{% url 'cart:increase_item' cart_line.item.product.slug %}">
+                    {% csrf_token %}
+                    <button type="submit" aria-label="Augmenter la quantité">+</button>
+                </form>
+            </div>
+
+            <!-- Envoie la suppression avec POST sans recharger la page. -->
+            <form class="cart-remove-form" method="post"
+                action="{% url 'cart:remove_item' cart_line.item.product.slug %}">
+                {% csrf_token %}
+                <button class="cart-item-remove" type="submit">Supprimer</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Informe le visiteur lorsque le panier ne contient aucun article. -->
+    <p class="cart-empty">Votre panier est vide.</p>
+    {% endif %}
+
+
+    {% endblock %}
+    {% block script_js %}
+    <!-- Charge le JavaScript des boutons plus et moins du panier. -->
+    <script src="{% static 'cart/js/cart.js' %}"></script>
+    {% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<!-- le block content : contenu changeant -->
+{% block content %}
+
+<!-- Conteneur principal de la page d'inscription. -->
+<section class="account-page">
+    <!-- Carte qui contient le titre et le formulaire. -->
+    <div class="account-card">
+        <!-- Titre et texte de presentation du formulaire. -->
+        <div class="account-heading">
+            <p class="account-eyebrow">Créer un compte</p>
+            <h1>Inscription</h1>
+            <p>Rejoignez notre boutique en quelques secondes.</p>
+        </div>
+
+        <!-- Formulaire Django affiche avec le rendu par defaut demande. -->
+        <form class="account-form" action="{% url 'inscription' %}" method="post">
+            <!-- Protection contre les requetes CSRF. -->
+            {% csrf_token %}
+
+            <!-- Affichage automatique des labels et des champs du formulaire. -->
+            {{form}}
+
+            <!-- Bouton d'envoi du formulaire. -->
+            <input type="submit" value="Créer mon compte">
+        </form>
+
+        <!-- Liens vers la connexion et la page d'accueil. -->
+        <div class="account-links">
+            <p>Vous avez déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+            <a href="{% url 'catalog:home' %}">Retour à l'accueil</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
